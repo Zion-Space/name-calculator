@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расчёт имени или названия бизнеса</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Тема по умолчанию: Полуночный сапфир (Луна) */
+        :root {
+            --bg-gradient:
+                radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 86% 86%, rgba(245, 158, 11, 0.08) 0%, transparent 48%),
+                linear-gradient(160deg, #0B131E 0%, #101C2C 52%, #142234 100%);
+            --bg-solid: #0B131E;
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --card-bg: rgba(22, 35, 53, 0.86);
+            --card-blur: 14px;
+            --card-border: rgba(148, 163, 184, 0.18);
+            --card-border-top: rgba(248, 250, 252, 0.14);
+            --card-shadow: 0 18px 40px -14px rgba(2, 8, 18, 0.65);
+            --hero-bg:
+                radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+                linear-gradient(135deg, #132A46 0%, #193B63 52%, #0F233C 100%);
+            --hero-border: rgba(56, 189, 248, 0.28);
+            --hero-border-top: rgba(186, 230, 253, 0.34);
+            --hero-subtitle: #CBD5E1;
+            --input-bg: rgba(11, 19, 30, 0.75);
+            --input-focus-bg: #0B131E;
+            --input-border: rgba(148, 163, 184, 0.25);
+            --input-focus-border: #38BDF8;
+            --input-ring: rgba(56, 189, 248, 0.15);
+            --input-placeholder: rgba(148, 163, 184, 0.7);
+            --btn-bg: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+            --btn-hover-bg: linear-gradient(135deg, #7DD3FC 0%, #0EA5E9 100%);
+            --btn-text: #08121E;
+            --btn-border: rgba(186, 230, 253, 0.45);
+            --btn-shadow: 0 10px 24px -8px rgba(2, 132, 199, 0.55);
+            --token-bg: rgba(15, 25, 40, 0.72);
+            --token-border: rgba(148, 163, 184, 0.2);
+            --token-shadow: 0 6px 16px -6px rgba(2, 8, 18, 0.45);
+            --accent-color: #38BDF8;
+            --accent-pill-bg: rgba(56, 189, 248, 0.15);
+            --accent-pill-border: rgba(56, 189, 248, 0.35);
+            --step-bg: rgba(11, 19, 30, 0.6);
+            --step-final-bg: rgba(56, 189, 248, 0.12);
+            --step-final-border: rgba(56, 189, 248, 0.45);
+            --result-bg: linear-gradient(145deg, rgba(251, 191, 36, 0.16) 0%, rgba(245, 158, 11, 0.08) 100%);
+            --result-border: rgba(251, 191, 36, 0.75);
+            --result-text: #FBBF24;
+            --result-shadow: 0 14px 32px -8px rgba(245, 158, 11, 0.28);
+            --active-row-bg: rgba(251, 191, 36, 0.12);
+            --active-badge-bg: #FBBF24;
+            --active-badge-text: #08121E;
+            --divider-color: rgba(148, 163, 184, 0.18);
+            --table-bg: rgba(11, 19, 30, 0.55);
+            --footer-bg: rgba(11, 19, 30, 0.7);
+            --chip-bg: rgba(11, 19, 30, 0.65);
+            --chip-active-bg: rgba(56, 189, 248, 0.18);
+            --chip-active-border: #38BDF8;
+            --chip-active-badge-bg: #38BDF8;
+            --chip-active-badge-text: #08121E;
+        }
+
+        /* Светлая воздушная тема: Прозрачно-синий (Солнце) */
+        html[data-theme="translucent-blue"] {
+            --bg-gradient:
+                radial-gradient(circle at 82% 10%, rgba(255, 255, 255, 0.32) 0%, transparent 44%),
+                radial-gradient(circle at 14% 84%, rgba(186, 230, 253, 0.26) 0%, transparent 48%),
+                linear-gradient(155deg, #5BB5E8 0%, #3B9ED8 50%, #1E75B8 100%);
+            --bg-solid: #3B9ED8;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.92);
+            --text-muted: rgba(255, 255, 255, 0.78);
+            --card-bg: rgba(255, 255, 255, 0.15);
+            --card-blur: 16px;
+            --card-border: rgba(255, 255, 255, 0.28);
+            --card-border-top: rgba(255, 255, 255, 0.42);
+            --card-shadow: 0 18px 40px -14px rgba(10, 48, 88, 0.28);
+            --hero-bg:
+                radial-gradient(circle at 90% 14%, rgba(255, 255, 255, 0.28) 0%, transparent 45%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.12) 100%);
+            --hero-border: rgba(255, 255, 255, 0.34);
+            --hero-border-top: rgba(255, 255, 255, 0.5);
+            --hero-subtitle: rgba(255, 255, 255, 0.92);
+            --input-bg: rgba(255, 255, 255, 0.16);
+            --input-focus-bg: rgba(255, 255, 255, 0.24);
+            --input-border: rgba(255, 255, 255, 0.36);
+            --input-focus-border: #FFFFFF;
+            --input-ring: rgba(255, 255, 255, 0.22);
+            --input-placeholder: rgba(255, 255, 255, 0.68);
+            --btn-bg: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+            --btn-hover-bg: linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 100%);
+            --btn-text: #0C4A6E;
+            --btn-border: rgba(255, 255, 255, 0.8);
+            --btn-shadow: 0 10px 24px -8px rgba(7, 45, 82, 0.32);
+            --token-bg: rgba(255, 255, 255, 0.14);
+            --token-border: rgba(255, 255, 255, 0.28);
+            --token-shadow: 0 6px 16px -6px rgba(10, 48, 88, 0.2);
+            --accent-color: #FFFFFF;
+            --accent-pill-bg: rgba(255, 255, 255, 0.2);
+            --accent-pill-border: rgba(255, 255, 255, 0.35);
+            --step-bg: rgba(255, 255, 255, 0.12);
+            --step-final-bg: rgba(255, 255, 255, 0.24);
+            --step-final-border: rgba(255, 255, 255, 0.55);
+            --result-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.16) 100%);
+            --result-border: rgba(255, 255, 255, 0.82);
+            --result-text: #FFFFFF;
+            --result-shadow: 0 14px 32px -8px rgba(7, 45, 82, 0.26);
+            --active-row-bg: rgba(255, 255, 255, 0.24);
+            --active-badge-bg: #FFFFFF;
+            --active-badge-text: #0C4A6E;
+            --divider-color: rgba(255, 255, 255, 0.24);
+            --table-bg: rgba(255, 255, 255, 0.12);
+            --footer-bg: rgba(14, 74, 122, 0.32);
+            --chip-bg: rgba(255, 255, 255, 0.14);
+            --chip-active-bg: rgba(255, 255, 255, 0.32);
+            --chip-active-border: #FFFFFF;
+            --chip-active-badge-bg: #FFFFFF;
+            --chip-active-badge-text: #0C4A6E;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-solid);
+            background-image: var(--bg-gradient);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.28s ease, color 0.25s ease;
+        }
+
+        /* Карточки и стеклянные панели */
+        .azure-block {
+            background: var(--card-bg);
+            backdrop-filter: blur(var(--card-blur));
+            -webkit-backdrop-filter: blur(var(--card-blur));
+            border: 1px solid var(--card-border);
+            border-top-color: var(--card-border-top);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        /* Верхний баннер */
+        .hero-sapphire {
+            background: var(--hero-bg);
+            border: 1px solid var(--hero-border);
+            border-top-color: var(--hero-border-top);
+        }
+
+        /* Компактный капсульный переключатель тем (Луна / Солнце) в углу */
+        .theme-switcher {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 3px;
+            border-radius: 9999px;
+            background: rgba(8, 18, 30, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+        }
+
+        html[data-theme="translucent-blue"] .theme-switcher {
+            background: rgba(12, 74, 110, 0.26);
+            border-color: rgba(255, 255, 255, 0.42);
+        }
+
+        .theme-icon-btn {
+            position: relative;
+            z-index: 1;
+            width: 30px;
+            height: 30px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            background: transparent;
+            transition: color 0.22s ease, background 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .theme-icon-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .theme-icon-btn:active {
+            transform: scale(0.92);
+        }
+
+        .theme-icon-btn.active[data-theme-choice="sapphire"] {
+            background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+            color: #08121E;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.5);
+        }
+
+        .theme-icon-btn.active[data-theme-choice="translucent-blue"] {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+            color: #F59E0B;
+            box-shadow: 0 3px 10px rgba(7, 45, 82, 0.28);
+        }
+
+        /* Поле ввода */
+        .themed-input {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-primary);
+        }
+        .themed-input::placeholder {
+            color: var(--input-placeholder);
+        }
+        .themed-input:focus {
+            background: var(--input-focus-bg);
+            border-color: var(--input-focus-border);
+            box-shadow: 0 0 0 4px var(--input-ring);
+        }
+
+        /* Карточка отдельных символов и ячеек таблицы */
+        .sky-token-card {
+            background: var(--token-bg);
+            border: 1px solid var(--token-border);
+            box-shadow: var(--token-shadow);
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        /* Бейдж итогового числа */
+        .sky-result-badge {
+            background: var(--result-bg);
+            border: 2px solid var(--result-border);
+            color: var(--result-text);
+            box-shadow: var(--result-shadow);
+            transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Кнопка «Рассчитать» */
+        .sky-action-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1px solid var(--btn-border);
+            box-shadow: var(--btn-shadow);
+            transition: all 0.2s ease;
+        }
+        .sky-action-btn:hover {
+            background: var(--btn-hover-bg);
+        }
+
+        .text-theme-primary { color: var(--text-primary); }
+        .text-theme-secondary { color: var(--text-secondary); }
+        .text-theme-muted { color: var(--text-muted); }
+        .text-theme-accent { color: var(--accent-color); }
+        .border-theme-divider { border-color: var(--divider-color); }
+
+        .accent-pill {
+            background: var(--accent-pill-bg);
+            border: 1px solid var(--accent-pill-border);
+            color: var(--accent-color);
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-appear {
+            animation: fadeSlideUp 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-400 selection:text-slate-950">
+
+    <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-8">
+
+        <!-- Верхняя шапка с компактным переключателем тем в правом верхнем углу -->
+        <header class="azure-block hero-sapphire relative overflow-hidden mb-6">
+            <div class="relative z-10 px-6 py-7 sm:px-10 sm:py-9">
+                <!-- Компактный переключатель Луна / Солнце в правом верхнем углу -->
+                <div class="absolute top-4 right-4 sm:top-5 sm:right-5">
+                    <div class="theme-switcher" role="group" aria-label="Переключение темы оформления">
+                        <button
+                            type="button"
+                            data-theme-choice="sapphire"
+                            class="theme-icon-btn active"
+                            title="Тёмная тема: Полуночный сапфир"
+                            aria-label="Тёмная тема: Полуночный сапфир"
+                        >
+                            <!-- Иконка Луны -->
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            data-theme-choice="translucent-blue"
+                            class="theme-icon-btn"
+                            title="Светлая тема: Прозрачно-синий"
+                            aria-label="Светлая тема: Прозрачно-синий"
+                        >
+                            <!-- Иконка Солнца -->
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-theme-primary uppercase leading-tight pr-24 sm:pr-28 mb-3">
+                    Расчёт имени или названия бизнеса
+                </h1>
+
+                <p class="text-xs sm:text-sm font-normal tracking-wide leading-relaxed" style="color: var(--hero-subtitle);">
+                    Имя — это мантра, энергия имени даёт большое влияние на реализацию и действия человека.
+                </p>
+            </div>
+        </header>
+
+        <!-- Блок ввода слова и истории -->
+        <section class="azure-block p-5 sm:p-8 mb-6">
+            <label for="nameInput" class="block text-base sm:text-lg font-bold text-theme-primary mb-1">
+                Введите имя или название бизнеса
+            </label>
+            <p class="text-xs sm:text-sm text-theme-muted mb-4">
+                Используйте английские буквы (A–Z), чтобы сразу увидеть расчёт и добавить результат в историю.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-grow">
+                    <input
+                        type="text"
+                        id="nameInput"
+                        value=""
+                        placeholder="Введите имя или название бизнеса..."
+                        autocomplete="off"
+                        spellcheck="false"
+                        class="themed-input w-full rounded-2xl px-4 py-3.5 pr-11 text-base sm:text-lg font-semibold outline-none transition-all"
+                    >
+                    <!-- Кнопка очистки поля -->
+                    <button
+                        type="button"
+                        id="clearBtn"
+                        title="Очистить поле"
+                        aria-label="Очистить поле"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-xl text-theme-muted hover:text-theme-primary hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Кнопка «Рассчитать» -->
+                <button
+                    type="button"
+                    id="saveBtn"
+                    class="sky-action-btn active:scale-[0.99] font-extrabold uppercase tracking-wider text-xs sm:text-sm px-7 py-4 rounded-2xl cursor-pointer shrink-0 flex items-center justify-center"
+                >
+                    <span>Рассчитать</span>
+                </button>
+            </div>
+
+            <!-- Предупреждение о неучитываемых символах -->
+            <div id="warningBox" class="hidden mt-4 px-4 py-3 rounded-2xl bg-[#F59E0B]/15 border border-[#FBBF24]/45 text-[#FEF3C7] text-xs sm:text-sm flex items-start gap-2.5">
+                <span class="text-[#FBBF24] font-bold leading-none mt-0.5">!</span>
+                <span id="warningText"></span>
+            </div>
+
+            <!-- Раздел «История» -->
+            <div class="mt-6 pt-5 border-t border-theme-divider">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-theme-secondary">
+                            История
+                        </span>
+                        <span id="historyCountBadge" class="accent-pill text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                            0
+                        </span>
+                    </div>
+                    <button
+                        type="button"
+                        id="clearHistoryBtn"
+                        class="hidden text-xs font-semibold text-theme-muted hover:text-theme-primary transition-colors cursor-pointer"
+                    >
+                        Очистить
+                    </button>
+                </div>
+
+                <div id="historyContainer" class="flex flex-wrap gap-2"></div>
+
+                <p id="historyEmptyText" class="text-xs sm:text-sm text-theme-muted">
+                    Здесь появятся ваши сохранённые расчёты
+                </p>
+            </div>
+        </section>
+
+        <!-- Пустое состояние до ввода слова -->
+        <section id="emptyStateSection" class="azure-block p-7 sm:p-10 mb-6 text-center">
+            <div class="accent-pill w-12 h-12 mx-auto mb-3.5 rounded-2xl flex items-center justify-center text-sm font-extrabold tracking-wider shadow-sm">
+                A–Z
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-theme-primary mb-1.5">
+                Введите слово для мгновенного расчёта
+            </h2>
+            <p class="text-xs sm:text-sm text-theme-muted max-w-md mx-auto leading-relaxed">
+                Начните вводить имя или название бизнеса на английском языке выше — здесь сразу появится посимвольный разбор, цепочка сложения и итоговое значение.
+            </p>
+        </section>
+
+        <!-- Блок результатов расчёта -->
+        <section id="resultSection" class="hidden space-y-6 mb-6">
+            <!-- 1. Разбор по символам -->
+            <div class="azure-block p-5 sm:p-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-secondary">
+                        1. Разбор по символам
+                    </h2>
+                    <span id="letterCountBadge" class="accent-pill text-xs font-extrabold px-3 py-1 rounded-xl">
+                        0 символов
+                    </span>
+                </div>
+
+                <div id="lettersContainer" class="flex flex-wrap gap-2.5 sm:gap-3"></div>
+            </div>
+
+            <!-- 2. Пошаговое сложение и итоговое число -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 azure-block p-5 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-secondary mb-4">
+                            2. Пошаговое сложение
+                        </h2>
+                        <div id="stepsContainer" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 azure-block p-6 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                    <span class="text-xs font-bold uppercase tracking-[0.16em] text-theme-secondary mb-4">
+                        Итоговое число
+                    </span>
+
+                    <div id="finalDigitBadge" class="sky-result-badge w-24 h-24 sm:w-28 sm:h-28 rounded-3xl font-extrabold text-5xl sm:text-6xl flex items-center justify-center mb-5">
+                        0
+                    </div>
+
+                    <div class="w-full rounded-2xl px-5 py-4 border border-theme-divider" style="background: var(--step-bg);">
+                        <p id="finalMeaningText" class="text-base sm:text-lg font-extrabold text-theme-primary tracking-wide leading-snug">
+                            —
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Справочная таблица букв и значений -->
+        <section class="azure-block p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-theme-primary">
+                        Справочная таблица букв и значений
+                    </h2>
+                    <p class="text-xs sm:text-sm text-theme-muted">
+                        Соответствие английских букв и расшифровка итоговых значений
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    id="toggleRefBtn"
+                    class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-theme-divider text-xs font-bold text-theme-secondary hover:text-theme-primary transition-colors cursor-pointer"
+                >
+                    Свернуть таблицу
+                </button>
+            </div>
+
+            <div id="referenceContent" class="space-y-6">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted mb-3">
+                        Соответствие английских букв числам
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5" id="letterChartGrid"></div>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted mb-3">
+                        Значения чисел от 1 до 9
+                    </h3>
+                    <div class="divide-y border rounded-2xl overflow-hidden border-theme-divider" style="background: var(--table-bg);" id="meaningsList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center text-xs text-theme-muted py-6 px-4 border-t border-theme-divider backdrop-blur-md mt-8" style="background: var(--footer-bg);">
+        Расчёт имени или названия бизнеса
+    </footer>
+
+    <script>
+        const THEME_STORAGE_KEY = 'name_calculator_theme_v1';
+        const themeButtons = document.querySelectorAll('[data-theme-choice]');
+
+        /**
+         * Применение выбранной цветовой темы и сохранение в localStorage
+         */
+        function applyTheme(themeName) {
+            const validTheme = themeName === 'translucent-blue' ? 'translucent-blue' : 'sapphire';
+            if (validTheme === 'translucent-blue') {
+                document.documentElement.setAttribute('data-theme', 'translucent-blue');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+
+            themeButtons.forEach(btn => {
+                const isSelected = btn.getAttribute('data-theme-choice') === validTheme;
+                btn.classList.toggle('active', isSelected);
+            });
+
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, validTheme);
+            } catch (e) {
+                console.warn('Не удалось сохранить тему:', e);
+            }
+        }
+
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyTheme(btn.getAttribute('data-theme-choice'));
+            });
+        });
+
+        try {
+            const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            }
+        } catch (e) {
+            // Используем тему по умолчанию
+        }
+
+        // Соответствие английских букв значениям 1–8
+        const LETTER_MAP = {
+            A: 1, I: 1, J: 1, Q: 1, Y: 1,
+            B: 2, K: 2, R: 2,
+            C: 3, L: 3, S: 3, G: 3,
+            D: 4, M: 4, T: 4,
+            E: 5, H: 5, N: 5, X: 5,
+            U: 6, V: 6, W: 6,
+            O: 7, Z: 7,
+            F: 8, P: 8
+        };
+
+        const CHART_GROUPS = [
+            { num: 1, letters: 'A, I, J, Q, Y' },
+            { num: 2, letters: 'B, K, R' },
+            { num: 3, letters: 'C, L, S, G' },
+            { num: 4, letters: 'D, M, T' },
+            { num: 5, letters: 'E, H, N, X' },
+            { num: 6, letters: 'U, V, W' },
+            { num: 7, letters: 'O, Z' },
+            { num: 8, letters: 'F, P' }
+        ];
+
+        // Расшифровки итоговых значений 1–9
+        const NUMBER_MEANINGS = {
+            1: 'ПОПУЛЯРНОСТЬ',
+            2: 'ЛИЧНОЕ БЛАГОПОЛУЧИЕ К СУПРУЖЕСТВУ',
+            3: 'СОЛИДНОСТЬ',
+            4: 'ОТЧУЖДЕННОСТЬ',
+            5: 'АРТИСТИЗМ',
+            6: 'УСПЕХ ВО ВСЕМ, МОЖЕТ ПРИВЕСТИ К СУПРУЖЕСТВУ',
+            7: 'ВЫЗОВ ПРИРОДЕ, БОРЬБА',
+            8: 'ПОСТОЯННЫЙ УПОРНЫЙ ТРУД',
+            9: 'ЭМОЦИОНАЛЬНАЯ ГЛУБИНА'
+        };
+
+        const HISTORY_STORAGE_KEY = 'name_calculator_aero_history_v1';
+        const MAX_HISTORY_ITEMS = 25;
+
+        const nameInput = document.getElementById('nameInput');
+        const clearBtn = document.getElementById('clearBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const warningBox = document.getElementById('warningBox');
+        const warningText = document.getElementById('warningText');
+        const emptyStateSection = document.getElementById('emptyStateSection');
+        const resultSection = document.getElementById('resultSection');
+        const lettersContainer = document.getElementById('lettersContainer');
+        const letterCountBadge = document.getElementById('letterCountBadge');
+        const stepsContainer = document.getElementById('stepsContainer');
+        const finalDigitBadge = document.getElementById('finalDigitBadge');
+        const finalMeaningText = document.getElementById('finalMeaningText');
+        const toggleRefBtn = document.getElementById('toggleRefBtn');
+        const referenceContent = document.getElementById('referenceContent');
+
+        const historyContainer = document.getElementById('historyContainer');
+        const historyEmptyText = document.getElementById('historyEmptyText');
+        const historyCountBadge = document.getElementById('historyCountBadge');
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+        let historyItems = [];
+        let autoSaveTimer = null;
+
+        /**
+         * Загрузка истории из localStorage
+         */
+        function loadHistory() {
+            try {
+                const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                console.warn('Не удалось прочитать историю из localStorage:', e);
+                return [];
+            }
+        }
+
+        /**
+         * Сохранение истории в localStorage
+         */
+        function persistHistory() {
+            try {
+                localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems));
+            } catch (e) {
+                console.warn('Не удалось сохранить историю в localStorage:', e);
+            }
+        }
+
+        /**
+         * Расчёт значений букв A–Z (и скрытый расчёт цифр 0–9) с пошаговым сложением до 1–9
+         */
+        function computeCalculation(rawValue) {
+            const validTokens = [];
+            for (const char of rawValue) {
+                const upper = char.toUpperCase();
+                if (LETTER_MAP[upper] !== undefined) {
+                    validTokens.push({
+                        char: upper,
+                        value: LETTER_MAP[upper]
+                    });
+                } else if (/[0-9]/.test(char)) {
+                    validTokens.push({
+                        char: char,
+                        value: Number(char)
+                    });
+                }
+            }
+
+            if (validTokens.length === 0) {
+                return null;
+            }
+
+            const steps = [];
+            const initialDigits = validTokens.map(item => item.value);
+            let currentSum = initialDigits.reduce((acc, val) => acc + val, 0);
+
+            if (initialDigits.length === 1) {
+                steps.push({
+                    label: 'Единственный символ',
+                    expression: `${initialDigits[0]}`,
+                    result: currentSum,
+                    isFinal: currentSum <= 9
+                });
+            } else {
+                steps.push({
+                    label: 'Сумма значений всех символов',
+                    expression: `${initialDigits.join(' + ')} = ${currentSum}`,
+                    result: currentSum,
+                    isFinal: currentSum <= 9
+                });
+            }
+
+            while (currentSum > 9) {
+                const digitsOfSum = String(currentSum).split('').map(Number);
+                const nextSum = digitsOfSum.reduce((acc, d) => acc + d, 0);
+                steps.push({
+                    label: `Сложение цифр числа ${currentSum}`,
+                    expression: `${digitsOfSum.join(' + ')} = ${nextSum}`,
+                    result: nextSum,
+                    isFinal: nextSum <= 9
+                });
+                currentSum = nextSum;
+            }
+
+            return {
+                tokens: validTokens,
+                steps,
+                finalDigit: currentSum
+            };
+        }
+
+        /**
+         * Добавление записи в историю без дубликатов
+         */
+        function addToHistory(rawText) {
+            const cleanText = rawText.trim().replace(/\s+/g, ' ');
+            if (!cleanText) return;
+
+            const calc = computeCalculation(cleanText);
+            if (!calc) return;
+
+            const normalizedKey = cleanText.toLowerCase();
+            historyItems = historyItems.filter(item => item.text.toLowerCase() !== normalizedKey);
+
+            historyItems.unshift({
+                id: Date.now() + Math.random().toString(36).slice(2, 6),
+                text: cleanText,
+                digit: calc.finalDigit
+            });
+
+            if (historyItems.length > MAX_HISTORY_ITEMS) {
+                historyItems = historyItems.slice(0, MAX_HISTORY_ITEMS);
+            }
+
+            persistHistory();
+            renderHistory();
+        }
+
+        /**
+         * Удаление отдельной записи из истории
+         */
+        function removeHistoryItem(id) {
+            historyItems = historyItems.filter(item => item.id !== id);
+            persistHistory();
+            renderHistory();
+        }
+
+        /**
+         * Отрисовка списка истории
+         */
+        function renderHistory() {
+            const currentNormalized = (nameInput.value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+            historyCountBadge.textContent = historyItems.length;
+
+            if (historyItems.length === 0) {
+                historyContainer.innerHTML = '';
+                historyEmptyText.classList.remove('hidden');
+                clearHistoryBtn.classList.add('hidden');
+                return;
+            }
+
+            historyEmptyText.classList.add('hidden');
+            clearHistoryBtn.classList.remove('hidden');
+
+            historyContainer.innerHTML = historyItems.map(item => {
+                const isActive = currentNormalized && item.text.toLowerCase() === currentNormalized;
+                const chipStyle = isActive
+                    ? 'background: var(--chip-active-bg); border-color: var(--chip-active-border); color: var(--text-primary);'
+                    : 'background: var(--chip-bg); border-color: var(--divider-color); color: var(--text-secondary);';
+                const badgeStyle = isActive
+                    ? 'background: var(--chip-active-badge-bg); color: var(--chip-active-badge-text);'
+                    : 'background: rgba(255, 255, 255, 0.12); color: var(--accent-color);';
+
+                return `
+                    <div style="${chipStyle}" class="animate-appear inline-flex items-center rounded-2xl border transition-all shadow-sm">
+                        <button
+                            type="button"
+                            data-history-select="${escapeHtml(item.text)}"
+                            class="flex items-center gap-2 pl-3.5 pr-2 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer"
+                            title="Выбрать «${escapeHtml(item.text)}»"
+                        >
+                            <span>${escapeHtml(item.text)}</span>
+                            <span style="${badgeStyle}" class="inline-flex items-center justify-center min-w-[1.35rem] h-5 px-1.5 rounded-lg text-xs font-extrabold">
+                                ${item.digit}
+                            </span>
+                        </button>
+                        <button
+                            type="button"
+                            data-history-remove="${item.id}"
+                            aria-label="Удалить из истории"
+                            title="Удалить"
+                            class="pr-2.5 pl-1 py-1.5 text-xs font-bold text-theme-muted hover:text-theme-primary transition-colors cursor-pointer"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            historyContainer.querySelectorAll('[data-history-select]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    nameInput.value = btn.getAttribute('data-history-select');
+                    calculateAndRender();
+                });
+            });
+
+            historyContainer.querySelectorAll('[data-history-remove]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeHistoryItem(btn.getAttribute('data-history-remove'));
+                });
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function getSymbolWord(count) {
+            const mod10 = count % 10;
+            const mod100 = count % 100;
+            if (mod10 === 1 && mod100 !== 11) return `${count} символ`;
+            if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${count} символа`;
+            return `${count} символов`;
+        }
+
+        /**
+         * Заполнение справочных таблиц
+         */
+        function renderReferenceTables() {
+            const chartGrid = document.getElementById('letterChartGrid');
+            chartGrid.innerHTML = CHART_GROUPS.map(group => `
+                <div class="sky-token-card rounded-2xl p-3 text-center">
+                    <div class="text-base font-extrabold text-theme-accent border-b border-theme-divider pb-1.5 mb-2">
+                        ${group.num}
+                    </div>
+                    <div class="text-xs sm:text-sm font-bold text-theme-primary tracking-wide">
+                        ${group.letters}
+                    </div>
+                </div>
+            `).join('');
+
+            const meaningsList = document.getElementById('meaningsList');
+            meaningsList.innerHTML = Object.entries(NUMBER_MEANINGS).map(([num, text]) => `
+                <div data-meaning-row="${num}" class="flex items-center gap-4 px-4 py-3 transition-colors" style="border-color: var(--divider-color);">
+                    <span class="w-8 h-8 rounded-xl bg-white/10 border border-theme-divider text-theme-secondary font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors">
+                        ${num}
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-theme-secondary transition-colors">
+                        ${text}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Подсветка активного итогового значения в таблице
+         */
+        function highlightActiveMeaningRow(activeDigit) {
+            document.querySelectorAll('[data-meaning-row]').forEach(row => {
+                const rowNum = Number(row.getAttribute('data-meaning-row'));
+                const badge = row.querySelector('span:first-child');
+                const label = row.querySelector('span:last-child');
+                if (rowNum === activeDigit) {
+                    row.style.background = 'var(--active-row-bg)';
+                    badge.style.background = 'var(--active-badge-bg)';
+                    badge.style.color = 'var(--active-badge-text)';
+                    badge.style.borderColor = 'var(--active-badge-bg)';
+                    label.classList.remove('font-medium', 'text-theme-secondary');
+                    label.classList.add('font-extrabold', 'text-theme-primary');
+                } else {
+                    row.style.background = '';
+                    badge.style.background = '';
+                    badge.style.color = '';
+                    badge.style.borderColor = '';
+                    label.classList.add('font-medium', 'text-theme-secondary');
+                    label.classList.remove('font-extrabold', 'text-theme-primary');
+                }
+            });
+        }
+
+        /**
+         * Основной расчёт и обновление интерфейса
+         */
+        function calculateAndRender() {
+            try {
+                const rawValue = nameInput.value || '';
+
+                if (rawValue.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+
+                const hasCyrillic = /[а-яА-ЯёЁ]/.test(rawValue);
+                const hasOtherIgnored = /[^a-zA-Z0-9а-яА-ЯёЁ\s-]/.test(rawValue);
+
+                if (hasCyrillic) {
+                    warningBox.classList.remove('hidden');
+                    warningText.textContent = 'Обнаружены русские буквы — они не учитываются в расчёте. Используйте английские буквы (A–Z).';
+                } else if (hasOtherIgnored) {
+                    warningBox.classList.remove('hidden');
+                    warningText.textContent = 'Спецсимволы и знаки препинания игнорируются — используйте английские буквы (A–Z).';
+                } else {
+                    warningBox.classList.add('hidden');
+                }
+
+                const calc = computeCalculation(rawValue);
+
+                if (!calc) {
+                    resultSection.classList.add('hidden');
+                    emptyStateSection.classList.remove('hidden');
+                    highlightActiveMeaningRow(null);
+                    renderHistory();
+                    return;
+                }
+
+                emptyStateSection.classList.add('hidden');
+                resultSection.classList.remove('hidden');
+
+                letterCountBadge.textContent = getSymbolWord(calc.tokens.length);
+                lettersContainer.innerHTML = calc.tokens.map((item, idx) => `
+                    <div style="animation-delay: ${Math.min(idx * 25, 250)}ms"
+                         class="animate-appear sky-token-card flex flex-col items-center justify-center min-w-[3.4rem] sm:min-w-[4rem] px-3 py-2.5 rounded-2xl transition-transform hover:-translate-y-0.5">
+                        <span class="text-lg sm:text-xl font-extrabold text-theme-primary leading-none mb-1.5">${item.char}</span>
+                        <span class="w-full h-px mb-1.5" style="background: var(--divider-color);"></span>
+                        <span class="text-sm sm:text-base font-bold text-theme-accent leading-none">${item.value}</span>
+                    </div>
+                `).join('');
+
+                stepsContainer.innerHTML = calc.steps.map((step, i) => `
+                    <div style="${
+                        step.isFinal
+                            ? 'background: var(--step-final-bg); border-color: var(--step-final-border);'
+                            : 'background: var(--step-bg); border-color: var(--divider-color);'
+                    }" class="p-3.5 rounded-2xl border transition-colors">
+                        <div class="flex items-center justify-between text-xs text-theme-muted mb-1">
+                            <span>Шаг ${i + 1}: ${step.label}</span>
+                            ${step.isFinal ? '<span style="background: var(--active-badge-bg); color: var(--active-badge-text);" class="font-extrabold px-2 py-0.5 rounded-md">Итог</span>' : ''}
+                        </div>
+                        <div class="text-base sm:text-lg font-extrabold text-theme-primary break-words">
+                            ${step.expression}
+                        </div>
+                    </div>
+                `).join('');
+
+                finalDigitBadge.textContent = calc.finalDigit;
+                if (calc.finalDigit === 0) {
+                    finalMeaningText.textContent = 'НОЛЬ (ВВЕДИТЕ АНГЛИЙСКИЕ БУКВЫ A–Z)';
+                    highlightActiveMeaningRow(null);
+                } else {
+                    finalMeaningText.textContent = NUMBER_MEANINGS[calc.finalDigit] || '';
+                    highlightActiveMeaningRow(calc.finalDigit);
+                }
+
+                renderHistory();
+            } catch (error) {
+                console.error('Ошибка при расчёте имени:', error);
+            }
+        }
+
+        nameInput.addEventListener('input', () => {
+            calculateAndRender();
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => {
+                if (nameInput.value.trim().length > 0) {
+                    addToHistory(nameInput.value);
+                }
+            }, 1400);
+        });
+
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                clearTimeout(autoSaveTimer);
+                calculateAndRender();
+                addToHistory(nameInput.value);
+            }
+        });
+
+        saveBtn.addEventListener('click', () => {
+            clearTimeout(autoSaveTimer);
+            calculateAndRender();
+            addToHistory(nameInput.value);
+            nameInput.focus();
+        });
+
+        clearBtn.addEventListener('click', () => {
+            clearTimeout(autoSaveTimer);
+            nameInput.value = '';
+            calculateAndRender();
+            nameInput.focus();
+        });
+
+        clearHistoryBtn.addEventListener('click', () => {
+            historyItems = [];
+            persistHistory();
+            renderHistory();
+        });
+
+        let isRefOpen = true;
+        toggleRefBtn.addEventListener('click', () => {
+            isRefOpen = !isRefOpen;
+            if (isRefOpen) {
+                referenceContent.classList.remove('hidden');
+                toggleRefBtn.textContent = 'Свернуть таблицу';
+            } else {
+                referenceContent.classList.add('hidden');
+                toggleRefBtn.textContent = 'Показать таблицу';
+            }
+        });
+
+        historyItems = loadHistory();
+        renderReferenceTables();
+        renderHistory();
+        calculateAndRender();
+    </script>
+</body>
+</html>
